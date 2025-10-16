@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Chats Saver",
+  "version": "1.0",
+  "description": "Fetch LinkedIn conversations and save to IndexedDB, export as JSON (personal POC).",
+  "permissions": [
+    "cookies",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.linkedin.com/*",
+    "http://localhost:*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.linkedin.com/*","http://localhost:*/*"],
+      "js": ["assets/js/jquery.min.js","contentFiles/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["contentFiles/pageFetchInterceptor.js"],
+      "matches": ["*://www.linkedin.com/*"]
+    }
+  ]
+}

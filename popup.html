@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>LinkedIn POC</title>
+  <style>
+    body{font-family:Arial, sans-serif; width:360px; padding:12px;}
+    button{padding:8px 10px; margin:6px 6px 6px 0;}
+    #status{margin-top:8px; white-space:pre-wrap; color:#333;}
+    #profileBox{margin-top:10px; display:flex; align-items:center; gap:10px;}
+    #profileBox img{width:64px; height:64px; border-radius:50%;}
+    #controls{margin-top:12px;}
+    pre{background:#f7f7f7; padding:8px; border-radius:4px; max-height:200px; overflow:auto;}
+  </style>
+</head>
+<body>
+  <h3>LinkedIn — Verify & Save</h3>
+
+  <!-- <div id="initial">
+    <button id="verifyBtn">Verify Account</button>
+    <button id="openLinkedInBtn">Open LinkedIn</button>
+  </div> -->
+
+  <div id="status">Press "Verify Account" to start.</div>
+
+  <div id="profileArea" style="display:none;">
+    <div id="profileBox">
+      <img id="profileImg" src="" alt="profile" style="display:none"/>
+      <div>
+        <div id="profileName" style="font-weight:600"></div>
+        <div id="profileId" class="small" style="color:#666; font-size:12px"></div>
+      </div>
+    </div>
+    <div id="controls" style="margin-top:10px;">
+      <button id="continueBtn">Continue → Fetch Chats & Save</button>
+    </div>
+  </div>
+
+  <div id="postButtons" style="display:none; margin-top:10px;">
+    <button id="exportBtn">Export JSON</button>
+    <button id="clearBtn">Clear DB</button>
+  </div>
+
+  <h4 style="margin-top:12px">Preview / Logs</h4>
+  <div id="preview"><pre id="previewText">—</pre></div>
+
+  <!-- <script type="module" src="popup.js"></script> -->
+</body>
+</html>
